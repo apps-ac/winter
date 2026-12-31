@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Cinque sotto zero</title>
+<meta name="claude:search" content="Cinque sotto zero, gioco retro di sport invernali in pixel art con visuale da dietro. Otto gare: discesa, slittino, fondo, salto con gli sci, gigante, biathlon, pattinaggio di velocità e bob. Da 1 a 4 giocatori a turno, con nome e nazione, contro avversari del computer. Torneo con medagliere e allenamento.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#223ea4">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;color-scheme:dark;background:#223ea4;color:#fafcff;font:16px/1.35 "Trebuchet MS",Verdana,sans-serif;min-height:100dvh}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}h2{font-size:18px;margin:0 0 8px;color:#f8cc3c}
+#s{border:4px solid #181a30;width:100%}#s canvas{display:block;width:100%;aspect-ratio:1.6;image-rendering:pixelated;touch-action:none}
+button,input,select{font:inherit;min-height:46px;border:0;border-radius:0;padding:6px 10px}
+button{font-weight:700;color:#181a30;background:#f8cc3c;border-bottom:4px solid #b07a18;touch-action:manipulation}
+button:active{border-bottom-width:0;border-top:4px solid transparent;background-clip:padding-box}
+:focus-visible{outline:3px solid #fafcff;outline-offset:2px}button:disabled{background:#546c94;border-color:#3a4a70;color:#b0cce8}
+input,select{background:#fafcff;color:#181a30;color-scheme:light;width:100%}
+#menu{padding:14px;max-width:640px;margin:auto}section{margin-bottom:20px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.g4 button,.g3 button{background:#1c2c76;color:#fafcff;border-color:#142058}button[aria-pressed=true]{background:#ce2622;border-color:#8c1828}
+.row{display:grid;grid-template-columns:36px 1fr 1fr;gap:8px;align-items:center;margin-top:8px}.row canvas{width:36px;height:24px;image-rendering:pixelated}
+.big{width:100%;min-height:56px;font-size:19px;margin-bottom:8px}#res{background:#7ad69a;border-color:#1c6448}
+#evs{display:grid;grid-template-columns:1fr 1fr;gap:8px}#evs button{text-align:left;background:#fafcff;border-color:#96c4e8;display:grid;gap:2px}#evs span{font-weight:400;font-size:13px;color:#223ea4}
+summary{min-height:44px;cursor:pointer}textarea{width:100%;height:70px;font:13px monospace;background:#fafcff;color:#181a30;border:0;padding:8px}
+.foot{display:flex;justify-content:space-between;align-items:center;font-size:14px}#snd{background:#1c2c76;color:#fafcff;border-color:#142058}
+#pad{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:12px 8px;width:100%;max-width:600px}#pad button{min-height:112px;touch-action:none}
+#quit{background:#1c2c76;color:#fafcff;border-color:#142058}
+#ask{position:fixed;inset:0;margin:auto;width:min(92vw,340px);height:max-content;background:#181a30;border:3px solid #f8cc3c;padding:16px;z-index:3}#ask p{margin:0 0 12px}
+.play{overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px}
+@media(orientation:landscape){
+body:not(.play){display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);height:100dvh}body:not(.play) #s{align-self:center;margin-left:8px;width:calc(100% - 8px)}#menu{overflow-y:auto;height:100dvh;width:100%;margin:0;max-width:none}
+.play{padding:4px}.play #s{width:min(100%,calc((100dvh - 8px)*1.6))}#pad{display:none}#quit{position:fixed;right:6px;top:6px;font-size:13px;padding:4px 8px}}
+</style></head><body>
+<h1>Cinque sotto zero: otto gare sulla neve</h1>
+<div id="s"><canvas id="c" width="160" height="100" role="img" aria-label="Schermo di gioco"></canvas></div>
+<main id="menu">
+<section><h2>Giocatori</h2><div class="g4" id="num"><button>1</button><button>2</button><button>3</button><button>4</button></div><div id="pl"></div></section>
+<section><h2>Avversari</h2><div class="g3" id="diff"><button>Facile</button><button>Medio</button><button>Difficile</button></div></section>
+<section><h2>Torneo: 8 gare e medagliere</h2><button class="big" id="res" hidden></button><button class="big" id="new">Nuovo torneo</button></section>
+<section><h2>Allenamento: una gara sola</h2><div id="evs"></div></section>
+<section><details><summary>Codice di ripristino</summary><p>Contiene record, nomi e torneo in corso.</p><textarea id="code" aria-label="Codice di ripristino" spellcheck="false"></textarea><div class="g3"><button id="mk">Crea codice</button><button id="ld">Ripristina</button></div><p id="cm" role="status"></p></details></section>
+<div class="foot"><span id="ver"></span><button id="snd"></button></div>
+</main>
+<div id="pad" hidden><button id="lf">Sinistra</button><button id="mid">Avanti</button><button id="rt">Destra</button></div>
+<button id="quit" hidden>Esci</button>
+<div id="ask" role="dialog" aria-labelledby="askt" hidden><p id="askt"></p><div class="g3"><button id="yes">Esci</button><button id="no">Continua</button></div></div>
+<script src="data.js"></script><script src="core.js"></script><script src="salto.js"></script><script src="piste.js"></script><script src="ritmo.js"></script><script src="main.js"></script>
+<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body></html>
