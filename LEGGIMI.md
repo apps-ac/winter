@@ -1,4 +1,4 @@
-# Cinque sotto zero, versione 1.0
+# Cinque sotto zero, versione 1.0.1
 
 Otto gare invernali in pixel art, da 1 a 4 giocatori a turno.
 
@@ -18,3 +18,6 @@ Otto gare invernali in pixel art, da 1 a 4 giocatori a turno.
 - sw.js: uso offline (a ogni modifica cambiare il nome della cache C)
 
 Salvataggi nel browser, chiave `csz`. Il codice di ripristino li sposta tra dispositivi.
+
+## Siti permessi
+`index.html` ha una Content-Security-Policy: girano solo i suoi script (riconosciuti dall'impronta) e si contattano solo i siti elencati. Dopo ogni modifica agli script dentro `index.html` lanciare `python3 csp.py`, altrimenti l'app resta bianca. I siti permessi sono in `csp.py`.

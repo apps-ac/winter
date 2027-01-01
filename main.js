@@ -1,5 +1,5 @@
 // Flusso: menu, torneo, allenamento, classifiche, salvataggi, comandi
-const VER='1.0';
+const VER='1.0.1';
 // tempi di riferimento [ottimo, discreto] misurati con giocatori simulati; salto: punti dei due salti
 const CAL={discesa:[50.5,66],slittino:[42.6,51],fondo:[94,118],salto:[310,150],gigante:[52.3,76],biathlon:[103,160],pattini:[45.8,57],bob:[46.6,55.5]};
 const RIVALS=[['HOLM','NOR'],['KELLER','SUI'],['RENARD','FRA'],['HUBER','AUT'],['LINDQVIST','SWE'],['COLE','USA'],['TANABE','JPN'],['BRANDT','GER']];
